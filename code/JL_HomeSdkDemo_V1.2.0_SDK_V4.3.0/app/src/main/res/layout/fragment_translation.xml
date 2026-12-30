@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.function.tanslation.TranslationFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/bg_color"
+        android:padding="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view_tool_bar">
+
+        <ImageButton
+            android:id="@+id/btn_clear_log"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            android:src="@drawable/ic_delete_read"
+            app:layout_constraintBottom_toBottomOf="@+id/tab_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tab_content"
+            tools:ignore="ContentDescription" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tab_content"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            app:layout_constraintEnd_toStartOf="@+id/btn_clear_log"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tabIndicatorColor="@color/main_color"
+            app:tabSelectedTextColor="@color/main_color"
+            app:tabTextColor="@color/gray_838383" />
+
+        <TextView
+            android:id="@+id/tv_logcat"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_c16_white_shape"
+            android:padding="6dp"
+            android:textColor="@color/text_color"
+            android:textSize="@dimen/text_12sp"
+            app:layout_constraintBottom_toTopOf="@+id/tv_translation_param"
+            app:layout_constraintTop_toBottomOf="@+id/tab_content"
+            tools:text="测试日志内容123456789" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_translation_result"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_c16_white_shape"
+            android:clipToPadding="false"
+            android:padding="6dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/tv_translation_param"
+            app:layout_constraintTop_toBottomOf="@+id/tab_content"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tv_translation_param"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/translation_parameter"
+            android:textColor="@color/black"
+            android:textSize="@dimen/text_15sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/cl_translation_param"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_control"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_c8_white_shape"
+            android:stateListAnimator="@null"
+            android:text="@string/start_translating"
+            android:textColor="@color/main_color"
+            android:textSize="@dimen/text_16sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/ll_record_buttons" />
+
+        <LinearLayout
+            android:id="@+id/ll_record_buttons"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/btn_record"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="visible">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_phone_record"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_c8_white_shape"
+                android:stateListAnimator="@null"
+                android:text="@string/start_phone_record"
+                android:textColor="@color/main_color"
+                android:textSize="@dimen/text_16sp"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_device_record"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_c8_white_shape"
+                android:stateListAnimator="@null"
+                android:text="@string/start_device_record"
+                android:textColor="@color/main_color"
+                android:textSize="@dimen/text_16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_record"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_c8_white_shape"
+            android:stateListAnimator="@null"
+            android:text="@string/record_tips"
+            android:textColor="@color/main_color"
+            android:textSize="@dimen/text_16sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:visibility="visible"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_translation_param"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/bg_c16_white_shape"
+            android:padding="2dp"
+            app:layout_constraintBottom_toTopOf="@+id/btn_control">
+
+            <EditText
+                android:id="@+id/et_channel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="12dp"
+                android:inputType="number"
+                android:maxLength="2"
+                android:textColor="@color/main_color"
+                android:textSize="@dimen/text_15sp"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_channel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/tv_channel"
+                app:layout_constraintTop_toTopOf="@+id/tv_channel"
+                tools:ignore="Autofill,LabelFor"
+                tools:text="16000" />
+
+            <EditText
+                android:id="@+id/et_sample_rate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="12dp"
+                android:inputType="number"
+                android:maxLength="8"
+                android:textColor="@color/main_color"
+                android:textSize="@dimen/text_15sp"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_sample_rate"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/tv_sample_rate"
+                app:layout_constraintTop_toTopOf="@+id/tv_sample_rate"
+                tools:ignore="Autofill,LabelFor"
+                tools:text="1" />
+
+            <Spinner
+                android:id="@+id/spinner_audio_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:entries="@array/audio_type_array"
+                android:spinnerMode="dropdown"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_audio_type"
+                app:layout_constraintStart_toEndOf="@+id/tv_audio_type"
+                app:layout_constraintTop_toTopOf="@+id/tv_audio_type" />
+
+            <Spinner
+                android:id="@+id/spinner_translation_mode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:entries="@array/translation_mode_array"
+                android:spinnerMode="dropdown"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_translation_mode"
+                app:layout_constraintStart_toEndOf="@+id/tv_translation_mode"
+                app:layout_constraintTop_toTopOf="@+id/tv_translation_mode" />
+
+            <Spinner
+                android:id="@+id/spinner_recording_strategy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:entries="@array/recording_strategy"
+                android:spinnerMode="dropdown"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_recording_strategy"
+                app:layout_constraintStart_toEndOf="@+id/tv_recording_strategy"
+                app:layout_constraintTop_toTopOf="@+id/tv_recording_strategy" />
+
+            <TextView
+                android:id="@+id/tv_translation_mode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/translation_mode"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/text_15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_channel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/channel_num"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/text_15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tv_audio_type"
+                app:layout_constraintTop_toBottomOf="@+id/tv_audio_type" />
+
+            <TextView
+                android:id="@+id/tv_audio_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/audio_type"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/text_15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tv_translation_mode"
+                app:layout_constraintTop_toBottomOf="@+id/tv_translation_mode" />
+
+            <TextView
+                android:id="@+id/tv_sample_rate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/sample_rate"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/text_15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tv_channel"
+                app:layout_constraintTop_toBottomOf="@+id/tv_channel" />
+
+            <TextView
+                android:id="@+id/tv_recording_strategy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/recording_strategy"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/text_15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tv_sample_rate"
+                app:layout_constraintTop_toBottomOf="@+id/tv_sample_rate" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/group_recording_strategy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:constraint_referenced_ids="tv_recording_strategy, spinner_recording_strategy"
+                tools:visibility="visible"/>
+
+            <!--
+                源语言/目标语言分两行排列：
+                原来四个控件挤在一行，语言 Spinner 的固有宽度较大（会按最宽条目撑开），
+                窄屏或大字体/大显示尺寸下整行超出可用宽度，最后一个 Spinner 被压缩，
+                选中项文字被裁掉只剩箭头。分行后可保证任何屏宽下文案都能显示。
+            -->
+            <LinearLayout
+                android:id="@+id/ll_language"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="12dp"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_recording_strategy">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_source_language"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/source_language"
+                        android:textColor="@color/text_color"
+                        android:textSize="@dimen/text_15sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinner_source_language"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:entries="@array/translation_language_array"
+                        android:spinnerMode="dropdown" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_target_language"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/target_language"
+                        android:textColor="@color/text_color"
+                        android:textSize="@dimen/text_15sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinner_target_language"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:entries="@array/translation_language_array"
+                        android:spinnerMode="dropdown" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <include
+        android:id="@+id/view_tool_bar"
+        layout="@layout/view_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

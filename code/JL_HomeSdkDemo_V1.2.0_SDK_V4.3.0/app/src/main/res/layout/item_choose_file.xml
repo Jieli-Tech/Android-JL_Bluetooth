@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/iv_file_logo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:src="@drawable/ic_file"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:id="@+id/iv_choose_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:padding="4dp"
+        android:src="@drawable/ic_choose_nol"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ContentDescription" />
+
+    <View
+        android:id="@+id/view_line"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/line_color"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/tv_file_name"
+        app:layout_constraintTop_toBottomOf="@+id/tv_file_path" />
+
+    <com.jieli.bt.sdk.ui.widget.FocusTextView
+        android:id="@+id/tv_file_path"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:ellipsize="marquee"
+        android:focusable="true"
+        android:singleLine="true"
+        android:textColor="@color/gray_BDBDBD"
+        android:textSize="@dimen/text_12sp"
+        app:layout_constraintBottom_toTopOf="@+id/view_line"
+        app:layout_constraintEnd_toEndOf="@+id/tv_file_name"
+        app:layout_constraintStart_toStartOf="@+id/tv_file_name"
+        app:layout_constraintTop_toBottomOf="@+id/tv_file_name"
+        tools:text="Android/data/com.jieli.bt.sdk/files/upgrade/" />
+
+    <com.jieli.bt.sdk.ui.widget.FocusTextView
+        android:id="@+id/tv_file_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="6dp"
+        android:ellipsize="marquee"
+        android:focusable="true"
+        android:singleLine="true"
+        android:textColor="@color/text_color"
+        android:textSize="@dimen/text_15sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/tv_file_path"
+        app:layout_constraintEnd_toStartOf="@+id/iv_choose_status"
+        app:layout_constraintStart_toEndOf="@+id/iv_file_logo"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="upgrade.ufw\t\t0.67Mb" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

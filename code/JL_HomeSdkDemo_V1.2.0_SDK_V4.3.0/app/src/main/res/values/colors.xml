@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- 通用颜色 -->
+    <color name="text_color">@color/black_242424</color>
+    <color name="bg_color">@color/gray_F7F7F7</color>
+    <color name="main_color">@color/blue_0082FC</color>
+    <color name="line_color">@color/gray_F0F0F0</color>
+
+    <!-- 黑色 -->
+    <color name="black_242424">#242424</color>
+    <color name="black_E6000000">#E6000000</color>
+    <color name="black_66000000">#66000000</color>
+    <color name="black_99000000">#99000000</color>
+
+    <!--灰色-->
+    <color name="gray_F7F7F7">#F7F7F7</color>
+    <color name="gray_BDBDBD">#BDBDBD</color>
+    <color name="gray_F0F0F0">#F0F0F0</color>
+    <color name="gray_666666">#666666</color>
+    <color name="gray_838383">#838383</color>
+    <color name="gray_7D000000">#7D000000</color>
+    <color name="gray_DCDCDC">#DCDCDC</color>
+    <color name="gray_9A9A9A">#9A9A9A</color>
+    <color name="gray_AEAEAE">#AEAEAE</color>
+    <color name="gray_80E8E8E8">#80E8E8E8</color>
+
+    <!--蓝色-->
+    <color name="blue_0082FC">#0082FC</color>
+    <color name="blue_448EFF">#448EFF</color>
+    <color name="blue_398BFF">#398BFF</color>
+
+    <!--红色-->
+    <color name="red_F12C2C">#F12C2C</color>
+    <color name="red_F05252">#F05252</color>
+    <color name="red_D83535">#D83535</color>
+
+    <!--橙色-->
+    <color name="orange_FF9800">#FF9800</color>
+</resources>

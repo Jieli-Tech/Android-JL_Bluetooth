@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package data.speech.common;
+
+message RequestMeta {
+  string Endpoint = 1 [ json_name = "endpoint" ];
+  string AppKey = 2 [ json_name = "app_key" ];
+  string AppID = 3 [ json_name = "app_id" ];
+  string ResourceID = 4 [ json_name = "resource_id" ];
+  string ConnectionID = 5 [ json_name = "connection_id" ];
+  string SessionID = 6 [ json_name = "session_id" ];
+  int32 Sequence = 7 [ json_name = "sequence" ];
+}
+
+message BillingItem {
+  string Unit = 1 [ json_name = "unit" ];
+  float Quantity = 2 [ json_name = "quantity" ];
+}
+
+message Billing {
+  repeated BillingItem Items = 1 [ json_name = "items" ];
+  int64 DurationMsec = 2 [ json_name = "duration_msec" ];
+  int64 WordCount = 3 [ json_name = "word_count" ];
+}
+
+message ResponseMeta {
+  string SessionID = 1 [ json_name = "session_id" ];
+  int32 Sequence = 2 [ json_name = "sequence" ];
+  int32 StatusCode = 3 [ json_name = "status_code" ];
+  string Message = 4 [ json_name = "message" ];
+  optional Billing Billing = 5 [ json_name = "billing" ];
+}

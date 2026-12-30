@@ -37,6 +37,7 @@
 |---------|---------|
 | **音箱类产品** | 智能音箱、蓝牙音箱、便携音箱、Auracast音箱 |
 | **耳机类产品** | TWS耳机、头戴式耳机、挂脖耳机、彩屏仓、翻译耳机 |
+| **AI眼镜** | AI眼镜类产品 |
 | **音频设备** | 蓝牙音频接收器、音频解码器、声卡、录音笔 |
 
 **杰理之家SDK**提供了丰富的功能接口：
@@ -44,17 +45,21 @@
 | 功能           | 说明                                                     |
 | -------------- | -------------------------------------------------------- |
 | **音乐控制**   | 手机音乐播放控制、设备音乐播放控制、ID3音乐信息显示      |
-| **设备设置**   | 音量设置、状态查询、重启设备等                           |
-| **文件浏览**   | 查看SD卡、U盘等存储器的音乐文件列表                      |
+| **设备设置**   | 音量设置、状态查询、重启设备、恢复出厂设置等             |
+| **文件浏览**   | 查看SD卡、U盘等存储器的音乐文件列表，支持大文件读取与删除 |
 | **闹钟管理**   | 闹钟的增删改查, 闹钟铃声设置                             |
 | **FM控制**     | FM收音功能、FM发射功能                                   |
-| **灯光控制**   | 灯光闪烁, 频率, 颜色(RGB), 模式等控制, 实现酷炫效果      |
+| **灯光控制**   | 灯光闪烁, 频率, 颜色(RGB), 模式、灯光效果能力查询等控制  |
 | **音效调节**   | 均衡器音效调节, 轻易打造卓越音质、 混响、高低音设置      |
 | **按键设置**   | 耳机按键功能设置, 丰富耳机功能                           |
 | **查找设备**   | 查找设备或查找手机                                       |
 | **ANC设置**    | 噪声处理模式设置, 支持正常模式、主动降噪模式、通透模式等 |
 | **彩屏仓控制** | 亮度调节，壁纸更新，屏幕保护程序更新等                   |
-| **AI翻译**     | 录音翻译，面对面翻译，音视频翻译，通话翻译等             |
+| **AI翻译**     | 录音翻译，面对面翻译，音视频翻译，通话翻译等，支持通话录音、立体声模式、面对面翻译(左右耳)模式 |
+| **AI对话**     | AI对话、AI录音功能                                       |
+| **音视频控制** | 音视频控制功能                                           |
+| **流媒体传输** | 流媒体传输功能                                           |
+| **提示音替换** | 提示音文件替换                                           |
 | **自定义命令** | 支持客户拓展功能                                         |
 
 ---
@@ -65,8 +70,8 @@
 
 | 类别 | 要求 | 说明 |
 |------|------------|-----------|
-| **操作系统** | Android 5.1+ | 支持BLE功能 |
-| **硬件要求** | 支持RCSP功能的SDK | AC701N、AC707N、AC697N、AC696N、AC695N等 |
+| **操作系统** | Android 7.0+ | 支持BLE功能 |
+| **硬件要求** | 支持RCSP功能的SDK | JL681N、AC701N、AC707N、JL701N、AC697N、AC696N、AC695N等 |
 | **开发平台** | Android Studio | 建议使用最新版 |
 | **语言支持** | Java/Kotlin | 提供完整的API支持 |
 
@@ -92,23 +97,23 @@ cd Android-JL_Bluetooth
 1. 打开 Android Studio
 2. 选择 "Open an existing project"
 3. 导航到解压后的 `code/` 目录
-4. 打开 `PiHome_V1.13.0_SDK_V4.2.0`  中的项目文件
+4. 打开 `PiHome_V1.14.0_SDK_V4.3.0` 中的项目文件
 
 
 
 ### 3.3 添加依赖库
 
-- **jl_bluetooth_rcsp_Vxxx-release.aar** : 蓝牙控制与RCSP协议处理相关
-- **jldecryption_Vxxx-release.aar** :加密相关
+- **jl_bluetooth_rcsp_V4.3.0_40363-release.aar** : 蓝牙控制与RCSP协议处理相关
+- **jldecryption_v0.4-release.aar** : 加密相关
 
-**PS: xxx为版本号**
+**PS: AAR 版本号以 `libs/` 目录中的实际文件为准**
 
 将 `libs/` 目录下的 AAR 文件添加到项目的 `libs` 目录中，并在 `build.gradle` 中添加依赖：
 
 ```gradle
 dependencies {
-    //1.将上面的aar文件放入工程目录中的对应moudle的lib文件夹下
-	//2.在moudlu的build.gradle中添加
+    //1.将上面的aar文件放入工程目录中的对应module的lib文件夹下
+	//2.在module的build.gradle中添加
 	implementation fileTree(include: ['*.aar'], dir: 'libs')
 
 	implementation 'com.google.code.gson:gson:2.13.1'
@@ -150,30 +155,35 @@ dependencies {
 ```
 Android-JL_Bluetooth/
 ├── apk/                                     # 测试APK文件夹
-│   ├── btsmart-V1.13.0-202601231637-113126-debug.apk    # 杰理之家测试版本
-│   ├── UpdateContent.txt                                # 更新说明
+│   ├── JL_HomeSdkDemo_V1.2.0_150-debug.apk            # 杰理之家SDK测试工具
+│   ├── UpdateContent.txt                                # 更新说明(含杰理之家正式版APK蒲公英下载链接)
 │   └── 杰理之家导出打印日志说明.pdf                          # 杰理之家APP导出打印日志说明
 ├── code/                                    # 参考源码工程文件夹
-│   ├── PiHome_V1.13.0_SDK_V4.2.0                        # 杰理之家项目源码
-│   └── 杰理音频编解码库开发资料_V2.1.0_Android               # 杰理音频编解码开发资料(OPUS)
+│   ├── PiHome_V1.14.0_SDK_V4.3.0                        # 杰理之家项目源码
+│   ├── JL_HomeSdkDemo_V1.2.0_SDK_V4.3.0                 # 杰理之家SDK测试工具源码
+│   └── ReadMe.txt                                       # 音频编解码库开发资料迁移说明
 ├── doc/                                     # 开发文档文件夹
-│   ├── JieLi_Home_SDK_V4.2.0_html_zh                    # 杰理之家SDK开发说明文档(中文版本)
-│   ├── JieLi_Home_SDK_V4.2.0_html_en                    # 杰理之家SDK开发说明文档(英文版本)
+│   ├── 杰理之家SDK(Android)开发文档.url                  # 杰理之家SDK开发说明文档(中文版本)
+│   ├── JieLi Home SDK development documentation(Android).url  # 杰理之家SDK开发说明文档(英文版本)
+│   ├── 杰理OTA外接库(Android)开发文档.url                # OTA库的开发说明文档
+│   ├── ReadMe.txt                                       # 开发文档阅读说明
 │   ├── 杰理开放平台接入说明文档.pdf                          # 接入杰理之家服务器的说明文档
 │   ├── 杰理之家APP用户手册V1.2.pdf                         # 杰理之家的操作说明文档
-│   ├── 杰理OTA(Android)在线开发文档                        # OTA库的开发说明文档
-│   ├── 杰理之家SDK(Android)开发文档                        # 杰理之家SDK开发说明文档(线上版)
 │   ├── 杰理音频编码库开发说明.pdf                           # 杰理OPUS编解码开发说明文档
 │   └── JLA_V2编解码库开发说明.pdf                          # 杰理JLA_V2编解码开发说明文档
 ├── libs/                                    # 核心库文件夹
-│   ├── jl_bt_ota_V1.10.0_10931-release.aar              # 杰理OTA相关
-│   ├── jl_bluetooth_rcsp_V4.0.0_40015-release.aar       # 杰理之家SDK相关
-│   ├── jldecryption_v0.4-release.aar                    # 加密解密相关
-│   ├── BmpConvert_V1.6.0_10604-release.aar              # 转码静态图片(png,jpeg,bmp等)
-│   ├── GifConvert_V1.3.0_42-release.aar                 # 转码Gif(动态图片)
+│   ├── jl_bluetooth_rcsp_V4.3.0_40363-release.aar       # 杰理之家SDK相关
+│   ├── jl_audio_V1.3.0_10302-release.aar                # 杰理音频播放器封装库
 │   ├── jl_eq_V1.1.0_10101-release.aar                   # 杰理均衡器曲线算法库
-│   ├── jl_audio_decode_V2.1.0_20012-release.aar         # 杰理OPUS编解码库
-│   └── jl_audio_v2_V1.0.0_9-release.aar                 # 杰理JLA_V2编解码库
+│   ├── jl_audio_decode_V2.2.0_20103-release.aar         # 杰理OPUS编解码库
+│   ├── jl_audio_v2_V1.1.0_11-release.aar                # 杰理JLA_V2编解码库
+│   ├── jl_bt_ota_V1.12.0_11106-release.aar              # 杰理OTA SDK
+│   ├── jldecryption_v0.4-release.aar                    # 加密解密相关
+│   ├── BmpConvert_V1.6.0_10608-release.aar              # 转码静态图片(png,jpeg,bmp等)
+│   ├── GifConvert_V1.3.0_42-release.aar                 # 转码Gif(动态图片)
+│   ├── jl_pack_resource_V1.1.0_10-release.aar           # 杰理打包资源算法库
+│   ├── jl_wts_V1.3.0_12-release.aar                     # 杰理WTS转码算法库
+│   └── 杰理库说明.xlsx                                   # 库名/版本/来源/许可证/说明
 ├── 杰理之家SDK(Android)发布记录.pdf            # SDK发布记录
 └── ReadMe.txt                               # 说明文件
 ```
@@ -233,7 +243,7 @@ SDK库蓝牙配置
 | **bleScanMode**       | BLE扫描模式            | ScanSettings#SCAN_MODE_LOW_POWER - 低功耗模式<br />ScanSettings#SCAN_MODE_BALANCED - 均衡模式， 默认值<br />ScanSettings#SCAN_MODE_LOW_LATENCY - 低延时模式<br />(高功耗, 仅前台有效)建议前台应用使用【低延时模式】 |
 | **mtu**               | BLE通讯MTU             | 取值范围: [20, 514], 默认值是20                              |
 | **isUseBleBondWay**   | 是否使用BLE加密        | 默认值: false                                                |
-| **bleUUIDMap**        | BLE通讯UUID合集        | BluetoothConstant#KEY_BLE_SERVICE_UUID - 服务UUIDBluetoothConstant#KEY_BLE_WRITE_CHARACTERISTIC_UUID - 写特征值UUIDBluetoothConstant#KEY_BLE_NOTIFICATION_CHARACTERISTIC_UUID - 通知特征值UUID |
+| **bleUUIDMap**        | BLE通讯UUID合集        | BluetoothConstant#KEY_BLE_SERVICE_UUID - 服务UUID<br />BluetoothConstant#KEY_BLE_WRITE_CHARACTERISTIC_UUID - 写特征值UUID<br />BluetoothConstant#KEY_BLE_NOTIFICATION_CHARACTERISTIC_UUID - 通知特征值UUID |
 | **sppUUID**           | SPP通讯UUID            | BluetoothConstant.UUID_SPP                                   |
 | **cmdSnGenerator**    | 命令序列化生成器       | 用于多个杰理RCSP库统一命令序列号                             |
 
@@ -244,7 +254,7 @@ SDK库蓝牙配置
 ## 六、调试技巧
 
 - **日志输出**：SDK提供详细的日志输出，可通过日志查看蓝牙连接状态和数据交互
-- **设备调试**：使用**Android Studio**的``Logcat``查看实时日志
+- **设备调试**：使用 **Android Studio** 的 `Logcat` 查看实时日志
 - **问题排查**：
   - **SDK：** 参考 [SDK调试说明](https://doc.zh-jieli.com/Apps/Android/jielihome/zh-cn/master/other/debug.html)
   - **杰理之家APP:** 参考[杰理之家导出打印日志说明](./apk/杰理之家导出打印日志说明.pdf)
@@ -283,6 +293,7 @@ SDK库蓝牙配置
 
 | 版本 | 日期 | 修改记录 |
 |------|------|----------|
+| 4.3.0 | 2026/12/11 | 1. 新增功能<br />1.1 增加提示音替换功能<br />1.2 增加操作大文件功能（读取大文件、删除大文件）<br />1.3 增加AI翻译子功能（通话录音、通话翻译立体声模式、面对面翻译(左右耳)模式）<br />1.4 增加AI眼镜产品支持<br />1.5 增加AI功能（AI对话、AI录音）<br />1.6 增加音视频控制功能<br />1.7 增加流媒体传输功能<br />1.8 增加Android 17的兼容处理<br />1.9 增加恢复出厂设置功能<br />1.10 增加灯光效果能力查询<br />2. 修复问题<br />2.1 修复AI翻译的已知问题（面对面翻译(左右耳)大量下发音频数据导致卡顿、播放译文出错、单设备管理模式下不生效）<br />2.2 修复GATT Over BR/EDR的连接问题<br />2.3 修复鸿蒙系统SPP断开闪退的问题<br />2.4 修复其他已知问题（下发命令SN与设备上行SN撞号导致丢失命令回复、设备繁忙命令不断重发、多个潜在的数据越界、长文件名解析错误、录音功能的假报错） |
 | 4.2.0 | 2026/01/21 | 1. 新增功能<br />1.1 增加LE Audio与RCSP并存功能<br />1.2 增加AI翻译功能<br />1.3 增加Auracast Broadcast功能<br />1.4 增加Gatt Over BR/EDR连接方式的支持<br />2. 优化功能<br />2.1 增加Android 15的兼容处理<br />3. 修复问题<br />3.1 修改彩屏仓本地资源<br />3.2 修复已知的问题 |
 | 4.1.0 | 2025/07/18 | 1. 增加701N和707N彩屏仓SDK支持<br/>1.1 增加屏幕亮度控制<br/>1.2 增加屏幕保护程序控制<br/>1.3 增加天气同步<br/>1.4 增加消息同步 |
 | 4.0.0 | 2025/04/15 | 1、分离蓝牙实现和RCSP功能实现<br/>2、优化SDK日志输出<br/>3、优化文件浏览功能<br/>4、增加Android 14的兼容处理 |
@@ -317,5 +328,5 @@ limitations under the License.
 ```
 
 <div align="center">
-**© 2024 珠海市杰理科技股份有限公司 | Licensed under Apache License 2.0**
+<strong>© 2024 珠海市杰理科技股份有限公司 | Licensed under Apache License 2.0</strong>
 </div>

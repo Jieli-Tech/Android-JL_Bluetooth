@@ -35,6 +35,7 @@
 |---------|---------|
 | **Speakers** | Smart speakers, Bluetooth speakers, portable speakers, Auracast speakers |
 | **Earphones** | TWS earphones, over-ear headphones, neckband earphones, color-screen charging cases, translation earphones |
+| **AI Glasses** | AI glasses products |
 | **Audio Devices** | Bluetooth audio receivers, audio decoders, sound cards, voice recorders |
 
 **JieLi Home SDK** provides a rich set of functional interfaces:
@@ -42,17 +43,21 @@
 | Feature | Description |
 | -------------- | -------------------------------------------------------- |
 | **Music Control** | Phone music playback control, device music playback control, ID3 music info display |
-| **Device Settings** | Volume settings, status queries, device restart, etc. |
-| **File Browsing** | View music file lists on SD card, USB drive, and other storage devices |
+| **Device Settings** | Volume settings, status queries, device restart, factory reset, etc. |
+| **File Browsing** | View music file lists on SD card, USB drive, and other storage devices; supports reading and deleting large files |
 | **Alarm Management** | Add, delete, modify, and query alarms; set alarm ringtones |
 | **FM Control** | FM radio reception, FM transmission |
-| **Light Control** | Light flashing, frequency, color (RGB), modes, and other controls for cool effects |
+| **Light Control** | Light flashing, frequency, color (RGB), modes, lighting effect capability query, and other controls |
 | **Sound Effects** | Equalizer adjustments, easy creation of excellent sound quality, reverb, bass/treble settings |
 | **Key Settings** | Earphone button function configuration, enriching earphone features |
 | **Find Device** | Find the device or find the phone |
 | **ANC Settings** | Noise handling mode settings, supporting normal mode, active noise cancellation mode, transparency mode, etc. |
 | **Color Screen Case Control** | Brightness adjustment, wallpaper updates, screensaver updates, etc. |
-| **AI Translation** | Recording translation, face-to-face translation, audio/video translation, call translation, etc. |
+| **AI Translation** | Recording translation, face-to-face translation, audio/video translation, call translation, etc.; supports call recording, stereo mode, and face-to-face (left/right ear) translation mode |
+| **AI Conversation** | AI conversation and AI recording |
+| **Audio/Video Control** | Audio/video control |
+| **Streaming Media** | Streaming media transmission |
+| **Prompt Tone Replacement** | Prompt tone file replacement |
 | **Custom Commands** | Supports customer-extended functionality |
 
 ---
@@ -61,8 +66,8 @@
 
 | Category | Requirement | Description |
 |------|------------|------|
-| **Operating System** | Android 5.1+ | Supports BLE functionality |
-| **Hardware** | SDK with RCSP support | AC701N, AC707N, AC697N, AC696N, AC695N, etc. |
+| **Operating System** | Android 7.0+ | Supports BLE functionality |
+| **Hardware** | SDK with RCSP support | JL681N, AC701N, AC707N, JL701N, AC697N, AC696N, AC695N, etc. |
 | **Development Platform** | Android Studio | Latest version recommended |
 | **Language Support** | Java/Kotlin | Full API support provided |
 
@@ -82,14 +87,14 @@ cd Android-JL_Bluetooth
 1. Open Android Studio
 2. Select "Open an existing project"
 3. Navigate to the extracted `code/` directory
-4. Open the project files in `PiHome_V1.13.0_SDK_V4.2.0`
+4. Open the project files in `PiHome_V1.14.0_SDK_V4.3.0`
 
 ### 3.3 Add Dependencies
 
-- **jl_bluetooth_rcsp_Vxxx-release.aar**: Bluetooth control and RCSP protocol processing
-- **jldecryption_Vxxx-release.aar**: Encryption-related
+- **jl_bluetooth_rcsp_V4.3.0_40363-release.aar**: Bluetooth control and RCSP protocol processing
+- **jldecryption_v0.4-release.aar**: Encryption-related
 
-**Note: xxx represents the version number**
+**Note: AAR versions are subject to the actual files in the `libs/` directory**
 
 Add the AAR files from the `libs/` directory to your project's `libs` folder, and add the dependencies in `build.gradle`:
 
@@ -132,30 +137,35 @@ Refer to the test APKs in the `apk/` directory to learn about SDK features and u
 ```
 Android-JL_Bluetooth/
 ├── apk/                                     # Test APK folder
-│   ├── btsmart-V1.13.0-202601231637-113126-debug.apk    # JieLi Home test version
-│   ├── UpdateContent.txt                                # Update notes
-│   └── JieLi Home App Export Log Instructions.pdf          # Instructions for exporting logs from JieLi Home app
+│   ├── JL_HomeSdkDemo_V1.2.0_150-debug.apk            # JieLi Home SDK test tool
+│   ├── UpdateContent.txt                                # Update notes (includes pgyer download link for JieLi Home official APK)
+│   └── 杰理之家导出打印日志说明.pdf                          # Instructions for exporting logs from JieLi Home app
 ├── code/                                    # Reference source code project folder
-│   ├── PiHome_V1.13.0_SDK_V4.2.0                        # JieLi Home project source code
-│   └── JieLi Audio Codec Library Dev Resources V2.1.0_Andrian       # JieLi audio codec development resources (OPUS)
+│   ├── PiHome_V1.14.0_SDK_V4.3.0                        # JieLi Home project source code
+│   ├── JL_HomeSdkDemo_V1.2.0_SDK_V4.3.0                 # JieLi Home SDK test tool source code
+│   └── ReadMe.txt                                       # Note on migration of audio codec library docs
 ├── doc/                                     # Documentation folder
-│   ├── JieLi_Home_SDK_V4.2.0_html_zh                    # JieLi Home SDK development docs (Chinese version)
-│   ├── JieLi_Home_SDK_V4.2.0_html_en                    # JieLi Home SDK development docs (English version)
-│   ├── JieLi Open Platform Integration Guide.pdf             # Guide for integrating with JieLi Home server
-│   ├── JieLi Home APP User Manual V1.2.pdf                   # JieLi Home operation guide
-│   ├── JieLi OTA (Android) Online Development Docs           # OTA library development guide
-│   ├── JieLi Home SDK (Android) Development Docs             # JieLi Home SDK development docs (online version)
-│   ├── JieLi Audio Codec Library Dev Guide.pdf                # JieLi OPUS codec development guide
-│   └── JLA_V2 Codec Library Dev Guide.pdf                     # JieLi JLA_V2 codec development guide
+│   ├── 杰理之家SDK(Android)开发文档.url                  # JieLi Home SDK development docs (Chinese version)
+│   ├── JieLi Home SDK development documentation(Android).url  # JieLi Home SDK development docs (English version)
+│   ├── 杰理OTA外接库(Android)开发文档.url                # OTA library development docs
+│   ├── ReadMe.txt                                       # Documentation reading notes
+│   ├── 杰理开放平台接入说明文档.pdf                          # Guide for integrating with JieLi Home server
+│   ├── 杰理之家APP用户手册V1.2.pdf                         # JieLi Home operation guide
+│   ├── 杰理音频编码库开发说明.pdf                           # JieLi OPUS codec development guide
+│   └── JLA_V2编解码库开发说明.pdf                          # JieLi JLA_V2 codec development guide
 ├── libs/                                    # Core library folder
-│   ├── jl_bt_ota_V1.10.0_10931-release.aar              # JieLi OTA related
-│   ├── jl_bluetooth_rcsp_V4.0.0_40015-release.aar       # JieLi Home SDK related
-│   ├── jldecryption_v0.4-release.aar                    # Encryption/decryption related
-│   ├── BmpConvert_V1.6.0_10604-release.aar              # Static image transcoding (png, jpeg, bmp, etc.)
-│   ├── GifConvert_V1.3.0_42-release.aar                 # GIF (animated image) transcoding
+│   ├── jl_bluetooth_rcsp_V4.3.0_40363-release.aar       # JieLi Home SDK related
+│   ├── jl_audio_V1.3.0_10302-release.aar                # JieLi audio player wrapper library
 │   ├── jl_eq_V1.1.0_10101-release.aar                   # JieLi equalizer curve algorithm library
-│   ├── jl_audio_decode_V2.1.0_20012-release.aar         # JieLi OPUS codec library
-│   └── jl_audio_v2_V1.0.0_9-release.aar                 # JieLi JLA_V2 codec library
+│   ├── jl_audio_decode_V2.2.0_20103-release.aar         # JieLi OPUS codec library
+│   ├── jl_audio_v2_V1.1.0_11-release.aar                # JieLi JLA_V2 codec library
+│   ├── jl_bt_ota_V1.12.0_11106-release.aar              # JieLi OTA SDK
+│   ├── jldecryption_v0.4-release.aar                    # Encryption/decryption related
+│   ├── BmpConvert_V1.6.0_10608-release.aar              # Static image transcoding (png, jpeg, bmp, etc.)
+│   ├── GifConvert_V1.3.0_42-release.aar                 # GIF (animated image) transcoding
+│   ├── jl_pack_resource_V1.1.0_10-release.aar           # JieLi resource packaging algorithm library
+│   ├── jl_wts_V1.3.0_12-release.aar                     # JieLi WTS transcoding algorithm library
+│   └── 杰理库说明.xlsx                                   # Library name / version / source / license / description
 ├── JieLi Home SDK (Android) Release Notes.pdf  # SDK release notes
 └── ReadMe.txt                               # Instructions file
 ```
@@ -253,6 +263,7 @@ Bluetooth configuration for the SDK library
 
 | Version | Date | Change Log |
 |------|------|----------|
+| 4.3.0 | 2026/12/11 | 1. New Features<br />1.1 Added prompt tone replacement<br />1.2 Added large file operations (reading and deleting large files)<br />1.3 Added AI translation sub-features (call recording, stereo call translation mode, face-to-face translation (left/right ear) mode)<br />1.4 Added AI glasses product support<br />1.5 Added AI features (AI conversation, AI recording)<br />1.6 Added audio/video control<br />1.7 Added streaming media transmission<br />1.8 Added Android 17 compatibility handling<br />1.9 Added factory reset<br />1.10 Added lighting effect capability query<br />2. Bug Fixes<br />2.1 Fixed known AI translation issues (lag caused by large audio data transmission in face-to-face (left/right ear) mode, translated audio playback errors, not working in single-device management mode)<br />2.2 Fixed GATT Over BR/EDR connection issues<br />2.3 Fixed HarmonyOS SPP disconnect crash<br />2.4 Fixed other known issues (command SN collision with device uplink SN causing lost command replies, repeated command resend when device is busy, multiple potential data out-of-bounds issues, long filename parsing errors, false recording errors) |
 | 4.2.0 | 2026/01/21 | 1. New Features<br />1.1 Added LE Audio and RCSP coexistence functionality<br />1.2 Added AI translation functionality<br />1.3 Added Auracast Broadcast functionality<br />1.4 Added support for Gatt Over BR/EDR connection method<br />2. Optimizations<br />2.1 Added Android 15 compatibility handling<br />3. Bug Fixes<br />3.1 Modified color-screen charging case local resources<br />3.2 Fixed known issues |
 | 4.1.0 | 2025/07/18 | 1. Added 701N and 707N color-screen case SDK support<br/>1.1 Added screen brightness control<br/>1.2 Added screensaver control<br/>1.3 Added weather synchronization<br/>1.4 Added message synchronization |
 | 4.0.0 | 2025/04/15 | 1. Separated Bluetooth implementation and RCSP functionality<br/>2. Optimized SDK log output<br/>3. Optimized file browsing functionality<br/>4. Added Android 14 compatibility handling |
@@ -285,5 +296,6 @@ limitations under the License.
 ```
 
 <div align="center">
-**© 2024 Zhuhai Jieli Technology Co., Ltd. | Licensed under Apache License 2.0**
+<strong>© 2024 Zhuhai Jieli Technology Co., Ltd. | Licensed under Apache License 2.0</strong>
 </div>
+

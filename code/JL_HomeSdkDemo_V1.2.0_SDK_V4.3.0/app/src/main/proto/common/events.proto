@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package data.speech.event;
+
+enum Type {
+  option allow_alias = true;
+
+  // 默认事件
+  None = 0;
+
+  /*** 1 ～ 99 为 Connection 相关事件 ***/
+  StartConnection = 1;
+  StartTask = 1; // Alias of "StartConnection"
+  FinishConnection = 2;
+  FinishTask = 2; // Alias of "FinishConnection"
+
+  ConnectionStarted = 50;
+  TaskStarted = 50; // Alias of "ConnectionStarted"
+  ConnectionFailed = 51;
+  TaskFailed = 51; // Alias of "ConnectionFailed"
+  ConnectionFinished = 52;
+  TaskFinished = 52; // Alias of "ConnectionFinished"
+
+  /*** 100 ~ 199 为 Session、用量等类型事件 ***/
+  StartSession = 100;
+  CancelSession = 101;
+  FinishSession = 102;
+
+  SessionStarted = 150;
+  SessionCanceled = 151;
+  SessionFinished = 152;
+  SessionFailed = 153;
+
+  UsageResponse = 154;
+  ChargeData = 154; // Alias of "UsageResponse"
+
+  /*** 200 ～ 299 为不跟特定方案绑定的通用事件 ***/
+  TaskRequest = 200;
+  UpdateConfig = 201;
+  ImageRequest = 202;
+
+  AudioMuted = 250;
+
+  /*** 300 ~ 399 为 TTS 相关事件 ***/
+  SayHello = 300;
+
+  TTSSentenceStart = 350;
+  TTSSentenceEnd = 351;
+  TTSResponse = 352;
+  TTSEnded = 359;
+  PodcastRoundStart = 360;
+  PodcastRoundResponse = 361;
+  PodcastRoundEnd = 362;
+
+  /*** 400 ~ 499 为 ASR 相关事件 ***/
+  ASRInfo = 450;
+  ASRResponse = 451;
+  ASREnded = 459;
+
+  /*** 500 ~ 599 为对话相关事件 ***/
+  ChatTTSText = 500;
+  ChatTextQuery = 501;
+
+  ChatResponse = 550;
+  ChimeInStart = 551;
+  ChimeInEnd = 552;
+  ChatEnded = 559;
+  ThinkStart = 560;
+  ThinkResponse = 561;
+  ThinkEnd = 562;
+  ToolOutput = 563;
+  FCResponseStart = 564;
+  FCResponse = 565;
+  FCResponseEnd = 566;
+
+  /*** 600 ~ 699 为 Machine Translation 相关事件 ***/
+  // 650 ~ 699 为下行事件
+  SourceSubtitleStart = 650;
+  SourceSubtitleResponse = 651;
+  SourceSubtitleEnd = 652;
+
+  TranslationSubtitleStart = 653;
+  TranslationSubtitleResponse = 654;
+  TranslationSubtitleEnd = 655;
+}

@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+import "common/events.proto";
+import "common/rpcmeta.proto";
+import "products/understanding/base/au_base.proto";
+
+package data.speech.ast;
+
+message ReqParams {
+  string mode = 1;            // s2t / s2s
+  string source_language = 2; // 源语言
+  string target_language = 3; // 目标语言
+  string speaker_id = 4;
+  int32 speech_rate = 5;      // 语速，默认 0
+  optional bool enable_source_language_detect = 6;
+  bool is_custom_speaker = 7;
+  string tts_resource_id = 8;
+}
+
+message TranslateRequest {
+  optional common.RequestMeta request_meta = 1;
+  event.Type event = 2;
+  understanding.User user = 3;
+  understanding.Audio source_audio = 4;
+  understanding.Audio target_audio = 5;
+  ReqParams request = 6;
+  optional bool denoise = 7;
+}
+
+message TranslateResponse {
+  optional common.ResponseMeta response_meta = 1;
+  event.Type event = 2;
+  bytes data = 3;
+  string text = 4;
+  int32 start_time = 5;
+  int32 end_time = 6;
+  bool spk_chg = 7;
+  int32 muted_duration_ms = 8;
+}
+
+service ASTService {
+  rpc Translate(stream TranslateRequest) returns (stream TranslateResponse);
+}

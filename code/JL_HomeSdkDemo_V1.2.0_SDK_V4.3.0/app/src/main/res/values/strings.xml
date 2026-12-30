@@ -1,0 +1,305 @@
+<resources>
+    <string name="app_name">JieLi Home SDK Demo</string>
+
+
+    <!--device state-->
+    <string name="connection_disconnected">Disconnected</string>
+    <string name="connection_connecting">Connecting</string>
+    <string name="connection_connected">Connected</string>
+
+    <!--TipsDialog-->
+    <string name="tips">Tips</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">OK</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="i_know">I Know</string>
+    <string name="yes">YES</string>
+    <string name="no">NO</string>
+    <string name="not_setting">Do not set yet</string>
+    <string name="go_to_setting">Go to settings</string>
+    <string name="setting_failure">Setup Failed</string>
+
+    <!--HomeActivity-->
+    <string name="tab_device">Device</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tips_post_notifications_permission">The application needs to have its foreground service enabled for better operation of Bluetooth devices.</string>
+
+    <!--DeviceFragment-->
+    <string name="my_devices">My Devices</string>
+    <string name="connectable_devices">Connectable Devices</string>
+    <string name="bt_close_tips">It is detected that the Bluetooth of the mobile phone is not turned on. \nDo you want to turn it on?</string>
+    <string name="location_service_close_tips">It is detected that the location service is not turned on. \nDo you want to turn it on?</string>
+    <string name="not_found_device">Device Not Found</string>
+    <string name="not_found_device_tips">Please check that your device is turned on and click the button below to try again</string>
+    <string name="failed_to_scan_device">Failed to search device</string>
+    <string name="failed_to_scan_device_tips">Please check whether the Bluetooth of your mobile phone is available</string>
+    <string name="bt_close">Bluetooth is close</string>
+    <string name="location_service_close">Location services is close</string>
+    <string name="location_service_close_desc">Searching for Bluetooth devices requires user permission to use the phone\'s location service</string>
+    <string name="missing_permission">Missing Permissions</string>
+    <string name="missing_permission_desc">Please go to [Application Management]->[Permission Management] to allow permissions</string>
+    <string name="scan_device_error">Failed to search device</string>
+    <string name="search_again">Search Again</string>
+    <string name="connecting_tips">Connecting to device, please wait</string>
+    <string name="disconnect_device_tips">Do you want to disconnect from the device(%1$s)?</string>
+    <string name="bad_password_tips">"%1$s"\nIncorrect Password</string>
+    <string name="sync_timeout_tips">"%1$s"\nSynchronization Timeout</string>
+    <string name="sync_failed_tips">"%1$s"\nSynchronization Failed</string>
+    <string name="location_permission_tips">Searching for Bluetooth devices requires user permission to use location services</string>
+    <string name="bt_permission_tips">Searching or connecting to Bluetooth devices requires user permission to access nearby devices</string>
+    <string name="device_is_connected">Device[%1$s] is connected</string>
+    <string name="unknown_device_type">Unknown Device Type</string>
+
+    <!--HistoryDeviceFragment-->
+    <string name="remove_device">Delete Device</string>
+    <string name="device_removing">Deleting&#8230;</string>
+    <string name="remove_device_failed">Failed to delete the device.</string>
+
+    <!--DeviceFunctionFragment-->
+    <string name="translation_function">Translation Function</string>
+    <string name="ai_translation_test">Doubao Translation Test</string>
+    <string name="translating">Translating</string>
+
+    <!--TranslationFragment-->
+    <string name="translation_mode">Translation Mode</string>
+    <string name="audio_type">Audio Type</string>
+    <string name="channel_num">Channel Number</string>
+    <string name="sample_rate">Sample Rate(Hz)</string>
+    <string name="start_translating">Start Translating</string>
+    <string name="stop_translating">Stop Translating</string>
+    <string name="translation_func_init_failed">Translation function initialization failed</string>
+    <string name="translation_parameter">Translation Parameter</string>
+    <string name="send_delay">Sending Delay(ms)</string>
+    <string name="sync_resource_successfully">Synchronize resources successfully</string>
+    <string name="recording_strategy">Recording Strategy</string>
+    <string name="record_tips">Long press to record</string>
+    <string name="send_test_audio_tips">Sending test audio, please wait</string>
+    <string name="call_translation_tips">Please make a call before entering call mode</string>
+    <string name="record_permission_desc">The mobile recording function requires user permission to use recording permissions</string>
+    <string name="unsupported_decode_format">Unsupported Decoding Format</string>
+    <string name="unsupported_channel">Unsupported Channel Number</string>
+
+    <!--TranslationFileFragment-->
+    <string name="translation_file_manager">Translation Files</string>
+    <string name="tab_record_file">Recordings</string>
+    <string name="tab_translation_file">Translation Audio</string>
+    <string name="no_translation_file">No audio files</string>
+    <string name="play_audio_failed">Failed to play audio</string>
+    <string name="no_selected_audio">No audio selected</string>
+    <string name="delete_file_tips">Delete this file?</string>
+
+    <string name="tips_ignore_battery_optimizations">We need backend permissions to ensure that translation data is not suspended by the system, thus preventing translation function from malfunctioning.</string>
+    <string name="tips_ignore_battery_optimizations_denied">Please go to the system page to set the battery whitelist.</string>
+    <string name="tips_record_permission_denied">The "Manage Recordings Yourself" feature requires user permission to use recording permissions. Please grant permissions on the "Application Permissions" management page.</string>
+
+    <!--TranslationMode-->
+    <string name="mode_idle">IDLE Mode</string>
+    <string name="mode_record">Record Mode</string>
+    <string name="mode_recording_translation">Recording Translation Mode</string>
+    <string name="mode_call_translation">Call Translation Model</string>
+    <string name="mode_audio_translation">Audio/Video Translation Mode</string>
+    <string name="mode_face_to_face_translation">Face-to-face translation (phone headset) mode</string>
+    <string name="language_chinese">Chinese</string>
+    <string name="language_japanese">Japanese</string>
+    <string name="language_english">English</string>
+    <string name="source_language">Source language</string>
+    <string name="target_language">Target language</string>
+    <string name="same_language_tips">Source language and target language cannot be the same.</string>
+    <string name="translation_subtitle">Translation subtitles</string>
+    <string name="start_phone_record">Start phone recording</string>
+    <string name="stop_phone_record">Stop phone recording</string>
+    <string name="start_phone_record_failed">Failed to start phone recording. Please check the recording permission.</string>
+    <string name="start_device_record">Start device recording</string>
+    <string name="stop_device_record">Stop device recording</string>
+    <string name="mode_call_record">Call Recording Mode</string>
+    <string name="mode_f2f_translation_left_right_ear">Face-to-face translation (left and right ear) mode</string>
+
+    <!--Source-->
+    <string name="source_file">Audio File</string>
+    <string name="source_device_mic">Device Mic</string>
+    <string name="source_phone_mic">Phone Mic</string>
+    <string name="source_esco_uplink">Call Uplink Data</string>
+    <string name="source_esco_downlink">Call Downlink Data</string>
+    <string name="source_msbc">A2DP</string>
+
+    <!--AudioType-->
+    <string name="audio_type_pcm">PCM Data</string>
+    <string name="audio_type_speex">SPEEX Data</string>
+    <string name="audio_type_opus">OPUS Data</string>
+    <string name="audio_type_msbc">mSBC Data</string>
+    <string name="audio_type_jla_v2">JLA_V2 Data</string>
+
+    <!--Recording Strategy-->
+    <string name="strategy_custom">Continuous recording on mobile devices</string>
+    <string name="strategy_device_always_recording">Continuous recording on device</string>
+    <string name="strategy_device_auto_recording">Active recording on device</string>
+
+    <!--SettingFragment-->
+    <string name="version_info">Version Information</string>
+    <string name="app_version">Application Version</string>
+    <string name="lib_bt_version">Bluetooth Library Version</string>
+    <string name="logcat_info">Log Information</string>
+    <string name="logcat_save_path">Log Storage Location</string>
+    <string name="translation_configure">Translation Settings</string>
+    <string name="whether_use_translation_data_test">Do you want to enable translation data testing</string>
+    <string name="whether_enable_auto_send_data">Do you not use flow control to send audio data</string>
+    <string name="whether_enable_call_record_output_stereo">Whether to output stereo sound in call recording mode?</string>
+    <string name="whether_save_translation_audio">Whether to save the original uplink/downlink audio for debugging</string>
+
+
+    <!--LogFileFragment-->
+    <string name="log_file">Log File</string>
+    <string name="clear_log_file">Clear</string>
+    <string name="remove_file">Remove</string>
+    <string name="file_not_found">File does not exist</string>
+    <string name="open_file_failed_by_other_app">No program is available to open the file</string>
+    <string name="open_file_exception">Open File Exception</string>
+    <string name="download_file_permission_tips">The download file function requires user permission to read and write the phone memory</string>
+    <string name="download_file_successful">Download File Successfully</string>
+    <string name="download_file_exception">Download File Exception</string>
+    <string name="share_log_file">Share Log File</string>
+    <string name="share_file_exception">Shared File Exception</string>
+
+
+    <!--OpCode-->
+    <string name="op_failed">operation failed</string>
+    <string name="op_success">operation successful</string>
+    <string name="err_code">Error Code</string>
+    <string name="err_msg">Description</string>
+    <string name="op_delete_file">Delete File</string>
+    <string name="op_delete_folder">Delete Folder</string>
+    <string name="op_enter_mode">Enter Mode</string>
+    <string name="op_exit_mode">Exit Mode</string>
+    <string name="op_read_mode">Read Mode Information</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="op_transfer_file">Transfer File</string>
+    <string name="op_cancel_file_transfer">Cancel File Transfer</string>
+    <string name="op_sync_storage_status">Synchronous Memory State</string>
+    <string name="op_list_device_file">Browse Device Files</string>
+    <string name="op_read_device_file">Read Device File</string>
+    <string name="op_delete_device_file">Delete Device File</string>
+
+    <!--Scan QR Code-->
+    <string name="scan_code_tips">Please scan the correct QR code</string>
+    <string name="camera_permission_desc">The QR code scanning function requires the user to allow the use of the camera function</string>
+    <string name="camera_permission_denied_tips">The code scanning function requires the use of the camera function. Please go to the system\'s permission management page to authorize</string>
+    <string name="local_testing">Local Testing</string>
+    <string name="missing_translation_auth_msg">AI translation certification information is missing. Please scan the QR code to add it.</string>
+    <string name="translation_auth_msg_expired">AI translation certification information has expired, please scan the code to update the information</string>
+
+    <!--Choose File-->
+    <string name="select_file">Select File</string>
+    <string name="select_file_tips">Please select file</string>
+    <string name="invalid_file">Invalid File</string>
+    <string name="read_storage_permission_tips">Adding files requires user permission to read phone storage information</string>
+
+    <!--FileTransferFragment-->
+    <string name="file_transfer">File Transfer</string>
+    <string name="transfer_parameters">Transfer Parameters</string>
+    <string name="storage_type">Storage Type</string>
+    <string name="max_rename_count">Max Rename Count</string>
+    <string name="short_name_support_unicode">Does the short file name support Unicode encoding?</string>
+    <string name="transfer_file">Transfer File</string>
+    <string name="max_rename_count_tips">Please select a valid storage type</string>
+    <string name="tips_transferring_file">File transfer in progress, please exit later.</string>
+    <string name="tips_delete_file">Do you want to delete the file (%1$s)?</string>
+    <string name="transfer_success">Transmission Complete</string>
+
+    <!--Storage Type-->
+    <string name="storage_unknown">UNKNOWN</string>
+    <string name="storage_usb">USB</string>
+    <string name="storage_sd0">SD0</string>
+    <string name="storage_sd1">SD1</string>
+    <string name="storage_flash">Flash</string>
+    <string name="storage_line_in">LineIn</string>
+    <string name="storage_flash2">Flash2</string>
+    <string name="storage_flash3">Flash3</string>
+    <string name="storage_reserved_area">Reserved Area</string>
+
+    <!--PiHome Service-->
+    <string name="service_channel_desc">Search for and connect to Bluetooth devices</string>
+    <string name="notification_content">Service in progress</string>
+
+    <!--Replace Tone-->
+    <string name="replace_tone">Replace Tone</string>
+    <string name="restart_now">Restart now?</string>
+    <string name="tone_list">Tone List</string>
+    <string name="replace_tone_test">Replace Tone Test</string>
+    <string name="replacing_tips">Replacing file, please do not leave the interface</string>
+    <string name="initializing">Initializing</string>
+    <string name="init_failed">initialization failed</string>
+    <string name="sync_resources">Syncing resources</string>
+    <string name="sync_res_success">Successfully synchronized resources</string>
+    <string name="sync_res_failure">Failed to synchronize resources</string>
+    <string name="request_block_info_failure">Request for prompt sound area information failed</string>
+    <string name="tone_block_info">Tone Block Information</string>
+    <string name="not_support_function">Function not supported</string>
+    <string name="file_name">Filename</string>
+    <string name="block_size">Block Size</string>
+    <string name="tone_max_num">Maximum number of tones</string>
+    <string name="nickname">Nickname</string>
+    <string name="file_path">File Path</string>
+    <string name="select_tone">Select Tone</string>
+    <string name="missing_block_info">Missing tone block information</string>
+    <string name="select_tone_not_enough_tips">The number of currently selected prompt sounds [%1$d] is insufficient [%2$d]</string>
+    <string name="replacing">Replacing...</string>
+    <string name="replace_tone_success">Replace tone successfully</string>
+    <string name="replace_tone_failure">Replace tone failed</string>
+
+    <!--ReadFileFragment-->
+    <string name="read_device_file">Read Device File</string>
+    <string name="tips_browsing_file">Browsing...</string>
+    <string name="tips_read_file_success">Device file read successfully.</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!--Streaming-->
+    <string name="streaming_transmission">Streaming Transmission</string>
+    <string name="push_streaming">Push Streaming Media</string>
+    <string name="tips_unsupported_function">The device does not support this function.</string>
+    <string name="peripheral_mic">Microphone</string>
+    <string name="peripheral_camera">Camera</string>
+    <string name="peripheral_unknown">Unknown Peripheral</string>
+    <string name="codec">Encoding Format</string>
+    <string name="fps">FPS</string>
+    <string name="frame_rate_format">FPS: %1$d</string>
+    <string name="op_streaming_ctrl">Streaming Operation</string>
+    <string name="tips_lost_frame">Discard (%1$s) of the data in frame [%2$d].</string>
+    <string name="reason">Reason</string>
+    <string name="peripheral_list">Peripheral List</string>
+    <string name="record_successful">Recording Successful</string>
+    <string name="record_failed">Recording Failed</string>
+    <string name="record_file_path">Video File Path</string>
+    <string name="select_video">Select Video</string>
+    <string name="select_video_tips">Please select video</string>
+    <string name="invalid_video">Invalid Video</string>
+    <string name="transfer_param">Transmission Parameters</string>
+    <string name="display_effect">Display Effect</string>
+    <string name="yuv_format">YUV Format</string>
+    <string name="image_quality">Image Quality</string>
+    <string name="hint_input_quality">Please enter a value between 1 and 31.</string>
+    <string name="video_quality">Video Quality</string>
+    <string name="hint_input_video_quality">Please enter a value between 18 and 35.</string>
+    <string name="start_transmission">Start Transmission</string>
+    <string name="stop_transmission">Stop Transmission</string>
+    <string name="transcoding">Transcoding</string>
+    <string name="tips_add_video_failed">Adding video file failed.</string>
+    <string name="push_streaming_failed">Streaming media failed to push.</string>
+    <string name="tips_exit_push_streaming">In progress, please stop.</string>
+    <string name="tips_delete_video">Confirm deletion of video(%1$s)?</string>
+    <string name="tips_unsupported_codec">Unsupported encoding formats</string>
+    <string name="tips_display_effect_empty">Display effect cannot be empty.</string>
+    <string name="tips_yuv_format_empty">YUV format cannot be empty.</string>
+
+    <!--PushStreaming camera-->
+    <string name="stream_source_file">File</string>
+    <string name="stream_source_camera">Camera</string>
+    <string name="camera_lens_back">Back Camera</string>
+    <string name="camera_lens_front">Front Camera</string>
+    <string name="camera_permission_tips">Camera permission is required for camera streaming.</string>
+    <string name="open_camera_failed">Failed to open camera: %1$s</string>
+    <string name="tips_stop_before_switch_source">In progress, please stop before switching source.</string>
+    <string name="tips_camera_require_h264">The device does not support H264, camera streaming is unavailable.</string>
+    <string name="tips_streaming_device_disconnected">Device disconnected, streaming stopped.</string>
+</resources>

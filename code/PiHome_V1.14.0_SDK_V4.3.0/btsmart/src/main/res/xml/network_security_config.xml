@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全配置
+
+  Android 17 已将 manifest 的 usesCleartextTraffic 标记为弃用, 官方要求改用本文件。
+  默认禁止明文, 仅对现有仍依赖 HTTP 的接口放行:
+  - amap.com : SyncWeatherTask 天气IP定位, 以及高德SDK的明文兜底
+  - test03.jieliapp.com : 测试环境彩屏仓健康接口(Config.IS_TEST_CHARGING_CASE)
+  新增明文接口时在此追加域名, 不要重新打开全局明文。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">amap.com</domain>
+        <domain includeSubdomains="true">test03.jieliapp.com</domain>
+    </domain-config>
+</network-security-config>

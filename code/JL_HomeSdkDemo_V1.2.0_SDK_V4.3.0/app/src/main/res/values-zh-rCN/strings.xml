@@ -1,0 +1,305 @@
+<resources>
+    <string name="app_name">杰理之家SDK测试工具</string>
+
+    <!--device state-->
+    <string name="connection_disconnected">未连接</string>
+    <string name="connection_connecting">连接中</string>
+    <string name="connection_connected">已连接</string>
+
+
+    <!--TipsDialog-->
+    <string name="tips">提示</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确定</string>
+    <string name="open_settings">打开设置</string>
+    <string name="i_know">我知道了</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="not_setting">暂不设置</string>
+    <string name="go_to_setting">去设置</string>
+    <string name="setting_failure">设置失败</string>
+
+    <!--HomeActivity-->
+    <string name="tab_device">设备</string>
+    <string name="tab_settings">设置</string>
+    <string name="tips_post_notifications_permission">应用需要开启前台服务才能更好操作蓝牙设备</string>
+
+    <!--DeviceFragment-->
+    <string name="my_devices">我的设备</string>
+    <string name="connectable_devices">可连接设备</string>
+    <string name="bt_close_tips">检测到手机蓝牙未开启\n是否打开设置开启？</string>
+    <string name="location_service_close_tips">检测到位置服务未开启\n是否打开设置开启？</string>
+    <string name="not_found_device">未检索到设备</string>
+    <string name="not_found_device_tips">请检查设备已打开，点击下方按钮后再试</string>
+    <string name="failed_to_scan_device">打开蓝牙搜索失败</string>
+    <string name="failed_to_scan_device_tips">请检查手机蓝牙是否可用</string>
+    <string name="bt_close">蓝牙未打开</string>
+    <string name="location_service_close">位置服务未打开</string>
+    <string name="location_service_close_desc">搜索蓝牙设备需要用户允许使用手机位置服务</string>
+    <string name="missing_permission">缺少权限</string>
+    <string name="missing_permission_desc">请到[应用管理]->[权限管理]允许权限</string>
+    <string name="scan_device_error">搜索设备失败</string>
+    <string name="search_again">重新搜索</string>
+    <string name="connecting_tips">正在连接设备，请稍等</string>
+    <string name="disconnect_device_tips">是否断开与设备(%1$s)的连接？</string>
+    <string name="bad_password_tips">"%1$s"\n密码不正确</string>
+    <string name="sync_timeout_tips">"%1$s"\n同步超时</string>
+    <string name="sync_failed_tips">"%1$s"\n同步失败</string>
+    <string name="location_permission_tips">搜索蓝牙设备需要用户允许使用位置服务</string>
+    <string name="bt_permission_tips">搜索或者连接蓝牙设备需要用户允许访问附近的设备</string>
+    <string name="device_is_connected">设备[%1$s]已连接</string>
+    <string name="unknown_device_type">未知设备类型</string>
+
+
+    <!--HistoryDeviceFragment-->
+    <string name="remove_device">删除此设备</string>
+    <string name="device_removing">正在删除</string>
+    <string name="remove_device_failed">删除设备失败。</string>
+
+    <!--DeviceFunctionFragment-->
+    <string name="translation_function">翻译功能</string>
+    <string name="ai_translation_test">豆包翻译测试</string>
+    <string name="translating">翻译中</string>
+
+
+    <!--TranslationFragment-->
+    <string name="translation_mode">翻译模式</string>
+    <string name="audio_type">音频类型</string>
+    <string name="channel_num">声道数量</string>
+    <string name="sample_rate">采样率(Hz)</string>
+    <string name="start_translating">开始翻译</string>
+    <string name="stop_translating">停止翻译</string>
+    <string name="translation_func_init_failed">翻译功能初始化失败</string>
+    <string name="translation_parameter">翻译参数</string>
+    <string name="send_delay">发送延时(ms)</string>
+    <string name="sync_resource_successfully">同步资源成功</string>
+    <string name="recording_strategy">录音策略</string>
+    <string name="record_tips">长按录音</string>
+    <string name="send_test_audio_tips">发送测试音频，请稍候</string>
+    <string name="call_translation_tips">请先进行通话再进入通话模式</string>
+    <string name="record_permission_desc">手机录音功能需要用户允许使用录音权限</string>
+    <string name="unsupported_decode_format">不支持编解码格式</string>
+    <string name="unsupported_channel">不支持通道数</string>
+
+    <!--TranslationFileFragment-->
+    <string name="translation_file_manager">翻译文件管理</string>
+    <string name="tab_record_file">录音文件</string>
+    <string name="tab_translation_file">翻译文件</string>
+    <string name="no_translation_file">暂无音频文件</string>
+    <string name="play_audio_failed">音频播放失败</string>
+    <string name="no_selected_audio">未选择音频</string>
+    <string name="delete_file_tips">确定删除该文件吗？</string>
+
+    <string name="tips_ignore_battery_optimizations">我们需要后台权限来确保翻译数据不被系统暂停，防止翻译功能出现异常。</string>
+    <string name="tips_ignore_battery_optimizations_denied">请到系统页面进行设置电池白名单</string>
+    <string name="tips_record_permission_denied">【自行管理录音】功能需要用户允许使用录音权限，请到【应用权限】管理页面进行授权</string>
+
+
+    <!--TranslationMode-->
+    <string name="mode_idle">空闲模式</string>
+    <string name="mode_record">录音模式</string>
+    <string name="mode_recording_translation">录音翻译模式</string>
+    <string name="mode_call_translation">通话翻译模式</string>
+    <string name="mode_audio_translation">音视频翻译模式</string>
+    <string name="mode_face_to_face_translation">面对面翻译(手机耳机)模式</string>
+    <string name="language_chinese">中文</string>
+    <string name="language_japanese">日语</string>
+    <string name="language_english">英语</string>
+    <string name="source_language">源语言</string>
+    <string name="target_language">目标语言</string>
+    <string name="same_language_tips">源语言与目标语言不能相同。</string>
+    <string name="translation_subtitle">翻译字幕</string>
+    <string name="start_phone_record">开始手机录音</string>
+    <string name="stop_phone_record">停止手机录音</string>
+    <string name="start_phone_record_failed">开始手机录音失败，请检查录音权限。</string>
+    <string name="start_device_record">开始设备录音</string>
+    <string name="stop_device_record">停止设备录音</string>
+    <string name="mode_call_record">通话录音模式</string>
+    <string name="mode_f2f_translation_left_right_ear">面对面翻译(左右耳)模式</string>
+    
+    <!--Source-->
+    <string name="source_file">音频文件</string>
+    <string name="source_device_mic">设备麦克风</string>
+    <string name="source_phone_mic">手机麦克风</string>
+    <string name="source_esco_uplink">通话上行数据</string>
+    <string name="source_esco_downlink">通话下行数据</string>
+    <string name="source_msbc">高级音频数据</string>
+
+    <!--AudioType-->
+    <string name="audio_type_pcm">PCM数据</string>
+    <string name="audio_type_speex">SPEEX数据</string>
+    <string name="audio_type_opus">OPUS数据</string>
+    <string name="audio_type_msbc">mSBC数据</string>
+    <string name="audio_type_jla_v2">JLA_V2数据</string>
+
+    <!--Recording Strategy-->
+    <string name="strategy_custom">手机端持续录音</string>
+    <string name="strategy_device_always_recording">设备端持续录音</string>
+    <string name="strategy_device_auto_recording">设备端主动录音</string>
+
+    <!--SettingFragment-->
+    <string name="version_info">版本信息</string>
+    <string name="app_version">应用版本</string>
+    <string name="lib_bt_version">蓝牙库版本</string>
+    <string name="logcat_info">日志信息</string>
+    <string name="logcat_save_path">日志存储位置</string>
+    <string name="translation_configure">翻译设置</string>
+    <string name="whether_use_translation_data_test">是否开启翻译数据测试</string>
+    <string name="whether_enable_auto_send_data">是否不使用流控方式发送音频数据</string>
+    <string name="whether_enable_call_record_output_stereo">通话录音模式下是否输出立体声</string>
+    <string name="whether_save_translation_audio">是否保存翻译上下行原始音频（调试用）</string>
+
+    <!--LogFileFragment-->
+    <string name="log_file">打印日志</string>
+    <string name="clear_log_file">清除</string>
+    <string name="remove_file">删除</string>
+    <string name="file_not_found">文件不存在</string>
+    <string name="open_file_failed_by_other_app">没有可用的程序来打开文件</string>
+    <string name="open_file_exception">打开文件异常</string>
+    <string name="download_file_permission_tips">下载文件功能需要用户允许读写手机存储器</string>
+    <string name="download_file_successful">下载文件成功</string>
+    <string name="download_file_exception">下载文件异常</string>
+    <string name="share_log_file">分享打印日志</string>
+    <string name="share_file_exception">分享文件异常</string>
+
+    <!--OpCode-->
+    <string name="op_failed">操作失败</string>
+    <string name="op_success">操作成功</string>
+    <string name="err_code">错误码</string>
+    <string name="err_msg">描述信息</string>
+    <string name="op_delete_file">删除文件</string>
+    <string name="op_delete_folder">删除所有文件</string>
+    <string name="op_enter_mode">进入翻译模式</string>
+    <string name="op_exit_mode">退出翻译模式</string>
+    <string name="op_read_mode">读取翻译模式信息</string>
+    <string name="disconnect">断开连接</string>
+    <string name="op_transfer_file">传输文件</string>
+    <string name="op_cancel_file_transfer">取消文件传输</string>
+    <string name="op_sync_storage_status">同步存储器状态</string>
+    <string name="op_list_device_file">浏览设备文件</string>
+    <string name="op_read_device_file">读取设备文件</string>
+    <string name="op_delete_device_file">删除设备文件</string>
+
+    <!--Scan QR Code-->
+    <string name="scan_code_tips">请扫描正确的二维码</string>
+    <string name="camera_permission_desc">扫描二维码功能需要用户允许使用摄像头功能</string>
+    <string name="camera_permission_denied_tips">扫码功能需要使用摄像功能。请用户到系统的权限管理页面进行授权。</string>
+    <string name="local_testing">本地测试</string>
+    <string name="missing_translation_auth_msg">缺少AI翻译认证信息，请扫码添加</string>
+    <string name="translation_auth_msg_expired">AI翻译认证信息已过期，请扫码更新信息</string>
+
+    <!--Choose File-->
+    <string name="select_file">选择文件</string>
+    <string name="select_file_tips">请选择文件</string>
+    <string name="invalid_file">无效文件</string>
+    <string name="read_storage_permission_tips">添加文件需要用户允许读取手机存储信息</string>
+
+    <!--FileTransferFragment-->
+    <string name="file_transfer">文件传输</string>
+    <string name="transfer_parameters">传输参数</string>
+    <string name="storage_type">存储器类型</string>
+    <string name="max_rename_count">最大重命名次数</string>
+    <string name="short_name_support_unicode">短文件名是否支持Unicode编码</string>
+    <string name="transfer_file">传输文件</string>
+    <string name="max_rename_count_tips">请选择有效的存储器类型</string>
+    <string name="tips_transferring_file">正在传输文件，请稍后再退出</string>
+    <string name="tips_delete_file">是否删除【%1$s】文件？</string>
+    <string name="transfer_success">传输完成</string>
+
+
+    <!--Storage Type-->
+    <string name="storage_unknown">UNKNOWN</string>
+    <string name="storage_usb">USB</string>
+    <string name="storage_sd0">SD0</string>
+    <string name="storage_sd1">SD1</string>
+    <string name="storage_flash">Flash</string>
+    <string name="storage_line_in">LineIn</string>
+    <string name="storage_flash2">Flash2</string>
+    <string name="storage_flash3">Flash3</string>
+    <string name="storage_reserved_area">Reserved Area</string>
+
+    <!--PiHome Service-->
+    <string name="service_channel_desc">搜索和连接蓝牙设备</string>
+    <string name="notification_content">服务进行中</string>
+
+    <!--Replace Tone-->
+    <string name="replace_tone">替换提示音</string>
+    <string name="restart_now">是否立即重启</string>
+    <string name="tone_list">提示音列表</string>
+    <string name="replace_tone_test">替换提示音测试</string>
+    <string name="replacing_tips">正在替换文件中，请勿离开界面</string>
+    <string name="initializing">正在初始化</string>
+    <string name="init_failed">初始化失败</string>
+    <string name="sync_resources">正在同步资源</string>
+    <string name="sync_res_success">同步资源成功</string>
+    <string name="sync_res_failure">同步资源失败</string>
+    <string name="request_block_info_failure">请求提示音区域信息失败</string>
+    <string name="tone_block_info">提示音区域信息</string>
+    <string name="not_support_function">不支持功能</string>
+    <string name="file_name">文件名称</string>
+    <string name="block_size">区域大小</string>
+    <string name="tone_max_num">提示音最大个数</string>
+    <string name="nickname">昵称</string>
+    <string name="file_path">文件路径</string>
+    <string name="select_tone">选择提示音</string>
+    <string name="missing_block_info">缺少提示音区域信息</string>
+    <string name="select_tone_not_enough_tips">当前选择的提示音个数[%1$d]不足[%2$d]</string>
+    <string name="replacing">正在替换中</string>
+    <string name="replace_tone_success">替换提示音成功</string>
+    <string name="replace_tone_failure">替换提示音失败</string>
+
+    <!--ReadFileFragment-->
+    <string name="read_device_file">读取设备文件</string>
+    <string name="tips_browsing_file">正在浏览...</string>
+    <string name="tips_read_file_success">读取设备文件成功</string>
+
+    <!--Streaming-->
+    <string name="streaming_transmission">流媒体传输</string>
+    <string name="push_streaming">推送流媒体</string>
+    <string name="tips_unsupported_function">设备不支持该功能</string>
+    <string name="peripheral_mic">麦克风</string>
+    <string name="peripheral_camera">摄像头</string>
+    <string name="peripheral_unknown">未知外设</string>
+    <string name="codec">编码格式</string>
+    <string name="fps">帧率</string>
+    <string name="frame_rate_format">FPS: %1$d</string>
+    <string name="op_streaming_ctrl">流媒体操作</string>
+    <string name="tips_lost_frame">丢弃(%1$s)第【%2$d】帧数据</string>
+    <string name="reason">原因</string>
+    <string name="peripheral_list">外设列表</string>
+    <string name="record_successful">录像成功</string>
+    <string name="record_failed">录像失败</string>
+    <string name="record_file_path">录像文件路径</string>
+    <string name="select_video">选择视频</string>
+    <string name="select_video_tips">请选择视频</string>
+    <string name="invalid_video">无效视频</string>
+    <string name="transfer_param">传输参数</string>
+    <string name="display_effect">显示效果</string>
+    <string name="yuv_format">YUV格式</string>
+    <string name="image_quality">图像质量</string>
+    <string name="hint_input_quality">请输入1~31的数值</string>
+    <string name="video_quality">视频质量</string>
+    <string name="hint_input_video_quality">请输入18~35的数值</string>
+    <string name="start_transmission">开始传输</string>
+    <string name="stop_transmission">停止传输</string>
+    <string name="transcoding">正在转码</string>
+    <string name="tips_add_video_failed">添加视频文件失败</string>
+    <string name="push_streaming_failed">推送流媒体失败</string>
+    <string name="tips_exit_push_streaming">正在推送中，请先停止</string>
+    <string name="tips_delete_video">确认删除文件(%1$s)吗？</string>
+    <string name="tips_unsupported_codec">不支持编码格式</string>
+    <string name="tips_display_effect_empty">显示效果不能为空</string>
+    <string name="tips_yuv_format_empty">YUV格式不能为空</string>
+
+    <!--PushStreaming camera-->
+    <string name="stream_source_file">文件</string>
+    <string name="stream_source_camera">摄像头</string>
+    <string name="camera_lens_back">后摄</string>
+    <string name="camera_lens_front">前摄</string>
+    <string name="camera_permission_tips">摄像头推流需要相机权限</string>
+    <string name="open_camera_failed">打开摄像头失败：%1$s</string>
+    <string name="tips_stop_before_switch_source">正在推送中，请先停止后再切换来源</string>
+    <string name="tips_camera_require_h264">设备不支持H264，无法使用摄像头推流</string>
+    <string name="tips_streaming_device_disconnected">设备连接已断开，推流已停止</string>
+
+</resources>

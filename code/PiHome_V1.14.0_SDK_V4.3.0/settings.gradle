@@ -1,0 +1,2 @@
+include ':btsmart'
+rootProject.name = "PiHome"

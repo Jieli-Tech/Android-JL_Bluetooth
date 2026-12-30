@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_bg"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    tools:context=".ui.test.tone.ReplaceToneFragment">
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_replace_tone"
+        style="@style/CommonButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="40dp"
+        android:text="@string/replace_tone"
+        android:textColor="@color/white_ffffff"
+        android:textSize="@dimen/text_15sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        style="@style/BackgroundCardView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="18dp"
+        app:layout_constraintBottom_toTopOf="@+id/btn_replace_tone"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <CheckBox
+                android:id="@+id/cb_reboot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:checked="true"
+                android:text="@string/restart_now"
+                android:textColor="@color/black_242424"
+                android:textSize="@dimen/text_13sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tv_max_num"
+                app:layout_constraintTop_toBottomOf="@+id/tv_max_num" />
+
+            <TextView
+                android:id="@+id/tv_file_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/black_242424"
+                android:textSize="@dimen/text_13sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tv_tone_block_info"
+                app:layout_constraintTop_toBottomOf="@+id/tv_tone_block_info"
+                tools:text="文件名称: tone.cfg" />
+
+            <TextView
+                android:id="@+id/tv_block_size"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/black_242424"
+                android:textSize="@dimen/text_13sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tv_file_name"
+                app:layout_constraintTop_toBottomOf="@+id/tv_file_name"
+                tools:text="区域大小: 4096 Bytes" />
+
+            <TextView
+                android:id="@+id/tv_max_num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/black_242424"
+                android:textSize="@dimen/text_13sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tv_block_size"
+                app:layout_constraintTop_toBottomOf="@+id/tv_block_size"
+                tools:text="最大提示音个数: 8" />
+
+            <TextView
+                android:id="@+id/tv_tone_block_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/tone_block_info"
+                android:textColor="@color/black_242424"
+                android:textSize="@dimen/text_14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_tone_list"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/tone_list"
+                android:textColor="@color/black_242424"
+                android:textSize="@dimen/text_13sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/cb_reboot"
+                app:layout_constraintTop_toBottomOf="@+id/cb_reboot" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/group_block_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:constraint_referenced_ids="tv_file_name, tv_block_size, tv_max_num,
+                cb_reboot, tv_tone_list, rv_tone_list"
+                tools:visibility="visible" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_tone_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:overScrollMode="never"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_tone_list"
+                tools:itemCount="8"
+                tools:listitem="@layout/item_tone" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

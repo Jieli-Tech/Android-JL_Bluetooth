@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="translation_mode_array">
+        <item>@string/mode_idle</item>
+        <item>@string/mode_record</item>
+        <item>@string/mode_recording_translation</item>
+        <item>@string/mode_call_translation</item>
+        <item>@string/mode_audio_translation</item>
+        <item>@string/mode_face_to_face_translation</item>
+        <item>@string/mode_call_record</item>
+        <item>@string/mode_f2f_translation_left_right_ear</item>
+    </string-array>
+
+    <string-array name="translation_language_array">
+        <item>@string/language_chinese</item>
+        <item>@string/language_japanese</item>
+        <item>@string/language_english</item>
+    </string-array>
+
+    <string-array name="audio_source_array">
+        <item>@string/source_file</item>
+        <item>@string/source_device_mic</item>
+        <item>@string/source_phone_mic</item>
+        <item>@string/source_esco_uplink</item>
+        <item>@string/source_esco_downlink</item>
+        <item>@string/source_msbc</item>
+    </string-array>
+
+    <string-array name="audio_type_array">
+        <item>@string/audio_type_pcm</item>
+        <item>@string/audio_type_speex</item>
+        <item>@string/audio_type_opus</item>
+        <item>@string/audio_type_msbc</item>
+        <item>@string/audio_type_jla_v2</item>
+    </string-array>
+
+    <string-array name="recording_strategy">
+        <item>@string/strategy_custom</item>
+        <item>@string/strategy_device_always_recording</item>
+        <item>@string/strategy_device_auto_recording</item>
+    </string-array>
+
+</resources>

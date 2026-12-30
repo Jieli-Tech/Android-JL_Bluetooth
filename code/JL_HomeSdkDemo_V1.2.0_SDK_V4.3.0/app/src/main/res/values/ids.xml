@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 流媒体外设适配器中用于保存/移除TextWatcher的Tag -->
+    <item name="tag_text_watcher" type="id" />
+</resources>
